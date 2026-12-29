@@ -1,0 +1,29 @@
+{
+  "background_color": "#070b14",
+  "description": "A 90-second reaction-and-routing mini game for event screens and phones.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Clutch Circuit",
+  "short_name": "Clutch Circuit",
+  "start_url": ".",
+  "theme_color": "#070b14"
+}

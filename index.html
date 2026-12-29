@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutch Circuit — route the signal</title>
+<meta name="description" content="A 90-second reaction-and-routing mini game for event screens and phones. Route every packet to its matching core.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%2322d3ee%22/></svg>">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Clutch Circuit — route the signal">
+<meta property="og:description" content="A 90-second reaction-and-routing mini game for event screens and phones. Route every packet to its matching core.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:image" content="https://clutch-circuit.pages.dev/screenshot-gameplay.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div>
+      <p class="eyebrow">EVENT MINI GAME · 90 SECONDS · ONE THUMB</p>
+      <h1>CLUTCH <span>CIRCUIT</span></h1>
+      <p class="sub">Packets race to the cores. Tap a junction to flip its route before a packet crosses. Shape must match shape.</p>
+    </div>
+    <div class="legend" aria-label="Core legend">
+      <span><i class="shape circle"></i>Circle core</span>
+      <span><i class="shape triangle"></i>Triangle core</span>
+      <span><i class="shape square"></i>Square core</span>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div><span class="hud-label">Score</span><strong id="score">0</strong></div>
+    <div><span class="hud-label">Combo</span><strong id="combo">×0</strong></div>
+    <div><span class="hud-label">Lives</span><strong id="lives">♥♥♥</strong></div>
+    <div><span class="hud-label">Round</span><strong id="round">1</strong></div>
+    <div><span class="hud-label">Time</span><strong id="time">90</strong></div>
+  </section>
+
+  <div class="board-wrap">
+    <canvas id="board" role="img" width="1100" height="520" aria-label="Game board. Use keys 1 to 6 to toggle junctions, space to pause."></canvas>
+    <div id="overlay" class="overlay">
+      <h2 id="overlayTitle">Route the signal.</h2>
+      <p id="overlayText">Each junction shows where it sends a packet: ▲ up, ● straight, ▼ down. Tap to cycle. Keys 1–6 work too.</p>
+      <div id="initialsRow" hidden>
+        <label for="initials">Initials</label>
+        <input id="initials" maxlength="3" autocomplete="off" placeholder="YOU">
+      </div>
+      <button id="startBtn" type="button">Start run</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="pauseBtn" type="button" disabled>Pause</button>
+    <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+    <p>Tap junctions · Keys <kbd>1</kbd>–<kbd>6</kbd> · <kbd>Space</kbd> pause · Works offline after load</p>
+  </div>
+
+  <section class="board-scores">
+    <h2>Local top 10</h2>
+    <ol id="leaderboard"></ol>
+  </section>
+  <footer>Original game and assets. Built for the Cloud9 × JetBrains Event Mini Game category. No account, no tracking, scores stay on this device.</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
